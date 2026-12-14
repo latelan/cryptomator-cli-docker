@@ -24,7 +24,7 @@ jobs:
 
       - name: Find or Create Tracking Issue
         id: issue
-        uses: actions/github-script@v6
+        uses: actions/github-script@v9
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           result-encoding: string
@@ -58,7 +58,7 @@ jobs:
 
       - name: Read Last Release from Comment
         id: read_comment
-        uses: actions/github-script@v6
+        uses: actions/github-script@v9
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           result-encoding: string
@@ -89,11 +89,11 @@ jobs:
 
       - name: Trigger Docker Build Workflow
         if: env.should_continue == 'true'
-        uses: actions/github-script@v6
+        uses: actions/github-script@v9
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
-            github.rest.actions.createWorkflowDispatch({
+            await github.rest.actions.createWorkflowDispatch({
               owner: 'latelan',
               repo: 'cryptomator-cli-docker',
               workflow_id: 'docker-build.yml',
@@ -105,7 +105,7 @@ jobs:
 
       - name: Update Tracking Comment
         if: env.should_continue == 'true'
-        uses: actions/github-script@v6
+        uses: actions/github-script@v9
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
