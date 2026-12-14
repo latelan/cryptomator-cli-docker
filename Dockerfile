@@ -1,5 +1,5 @@
-# 使用 Debian Bullseye Slim 作为基础镜像
-FROM debian:bullseye-slim
+# 使用 Debian Bookworm Slim 作为基础镜像
+FROM debian:bookworm-slim
 
 # 设置构建参数
 ARG TARGETARCH
